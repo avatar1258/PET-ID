@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-print-defaults>
+@media print {
+  @page { margin: 0; }
+  body { padding: 0.5in; box-sizing: border-box; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, table, pre, blockquote, img, svg, tr, [class~="card" i] { break-inside: avoid; }
+  img, svg { max-width: 100%; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  body { margin:0; }
+  @keyframes ipfFloat { 0%,100%{ transform:translateY(0) rotate(var(--r,0deg)); } 50%{ transform:translateY(-12px) rotate(var(--r,0deg)); } }
+  @keyframes ipfBeat { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.18); } }
+  @keyframes ipfUp { from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<div ref="{{ rootRef }}" style="--accent:#ef3e42; --accent-d:#d62f33; --teal:#12937f; --teal-d:#0c7a68; --ink:#2c2b2a; --muted:#6f6e6c; --pink:#ffeef0; --mint:#e6f4ef; --cream:#fff9f4; --line:#ededed; font-family:'Be Vietnam Pro',system-ui,sans-serif; color:var(--ink); background:#ffffff; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden;">
+
+  <!-- ===== NAV ===== -->
+  <header style="position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);">
+    <nav style="max-width:1200px; margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
+      <div style="display:flex; align-items:center; cursor:pointer;">
+        <img src="./interpetfest-logo.png" alt="interPetfest" style="height:44px; width:auto; display:block;">
+      </div>
+      <div style="display: flex; align-items: center; gap: 22px">
+        <button onClick="{{ openModal }}" style="display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; border:none; font-family:'Be Vietnam Pro'; font-weight:600; font-size:15px; padding:11px 20px; border-radius:999px; cursor:pointer; box-shadow:0 6px 16px -6px var(--accent); transition:transform .15s, box-shadow .15s;" style-hover="transform:translateY(-2px); box-shadow:0 10px 22px -8px var(--accent);">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.5 17.5 4.5 16.8A3.5 3.5 0 0 1 5.5 10Z"></path></svg>
+          Đăng ký ngay
+        </button>
+        
+        <a onClick="{{ goPartners }}" style="display:inline-flex; align-items:center; gap:7px; color:var(--ink); font-weight:500; font-size:14.5px; cursor:pointer; text-decoration:none;" style-hover="color:var(--teal);">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Đối tác Pet ID
+        </a>
+        <a onClick="{{ goRewards }}" style="display:inline-flex; align-items:center; gap:7px; color:var(--ink); font-weight:500; font-size:14.5px; cursor:pointer; text-decoration:none;" style-hover="color:var(--teal);">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+          Triển lãm thú cưng
+        </a>
+        <a onClick="{{ goRewards }}" style="display:inline-flex; align-items:center; gap:7px; color:var(--ink); font-weight:500; font-size:14.5px; cursor:pointer; text-decoration:none;" style-hover="color:var(--teal);">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 8l2-3h14l2 3M3 8v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8M9 12h6"></path></svg>
+          Tích điểm
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section style="position:relative; max-width:1200px; margin:0 auto; padding:54px 28px 30px; display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center;">
+    <div style="position:relative; z-index:2;">
+      <div style="display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); padding:8px 15px; border-radius:999px; font-size:13.5px; font-weight:500; color:var(--muted); box-shadow:0 4px 14px -8px rgba(0,0,0,0.2);">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="var(--accent)" stroke="none"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.6 2 6 5.5 6c2 0 3.2 1.2 4.5 2.5C11.3 7.2 12.5 6 14.5 6 18 6 19.2 9.6 21.5 12.5 19 16.65 12 21 12 21Z"></path></svg>
+        Một chiếc thẻ nhỏ, bảo vệ cả một tình yêu lớn
+      </div>
+      <h1 style="font-family:'Baloo 2',sans-serif; font-weight:800; font-size:46px; line-height:1.06; letter-spacing:-0.8px; margin:20px 0 0;">
+        <span style="color:var(--teal);">Bảo vệ cả một</span><br>
+        <span style="color:var(--accent);">người bạn lớn.</span>
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:8px; margin-left:4px;"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.6 2 6 5.5 6c2 0 3.2 1.2 4.5 2.5C11.3 7.2 12.5 6 14.5 6 18 6 19.2 9.6 21.5 12.5 19 16.65 12 21 12 21Z"></path></svg>
+      </h1>
+      <p style="font-size:17.5px; color:var(--muted); margin:20px 0 26px; max-width:430px;">Pet ID giúp thú cưng luôn được nhận diện và dễ dàng tìm lại khi thất lạc.</p>
+
+      <!-- Search card -->
+      <div style="background:#fff; border:1px solid var(--line); border-radius:20px; padding:22px; box-shadow:0 18px 44px -28px rgba(0,0,0,0.35); max-width:470px;">
+        <div style="display:flex; align-items:center; gap:7px; font-weight:600; font-size:15px; margin-bottom:13px;">
+          Nhập mã Pet ID trên thẻ
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <div style="flex:1; display:flex; align-items:center; gap:9px; background:#f7f7f6; border:1.5px solid var(--line); border-radius:12px; padding:0 14px;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input value="{{ query }}" onInput="{{ onQuery }}" onKeyDown="{{ onQueryKey }}" placeholder="Ví dụ: PETID-000123" style="flex:1; border:none; background:transparent; outline:none; font-family:'Be Vietnam Pro'; font-size:15px; padding:13px 0; color:var(--ink);">
+          </div>
+          <button onClick="{{ doSearch }}" style="background:var(--accent); color:#fff; border:none; font-family:'Be Vietnam Pro'; font-weight:600; font-size:15px; padding:0 26px; border-radius:12px; cursor:pointer; transition:background .15s;" style-hover="background:var(--accent-d);">Tìm kiếm</button>
+        </div>
+
+        <sc-if value="{{ showResult }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:16px; border:1.5px solid var(--mint); background:var(--mint); border-radius:14px; padding:16px; animation:ipfUp .3s ease;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <span style="display:inline-flex; align-items:center; gap:7px; font-weight:700; color:var(--teal-d); font-size:14px;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                Tìm thấy thông tin
+              </span>
+              <span style="font-family:'Baloo 2'; font-weight:700; color:var(--teal-d); font-size:13px;">{{ result.id }}</span>
+            </div>
+            <div style="font-family:'Baloo 2'; font-weight:700; font-size:21px; color:var(--ink);">{{ result.name }} <span style="font-size:14px; font-weight:500; color:var(--muted);">· {{ result.species }} {{ result.breed }}</span></div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:8px; font-size:14px; color:var(--ink);">
+              <span>🎨 Màu lông: <b style="font-weight:600;">{{ result.color }}</b></span>
+              <span>👤 Chủ: <b style="font-weight:600;">{{ result.owner }}</b></span>
+              <span>📍 {{ result.area }}</span>
+            </div>
+            <button onClick="{{ callOwner }}" style="margin-top:13px; display:inline-flex; align-items:center; gap:8px; background:var(--teal); color:#fff; border:none; font-family:'Be Vietnam Pro'; font-weight:600; font-size:14px; padding:10px 18px; border-radius:999px; cursor:pointer;" style-hover="background:var(--teal-d);">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.83 19.07A14 14 0 0 1 4.93 10.17 2 2 0 0 1 6.78 8h2a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11l-.85.85a16 16 0 0 0 6 6l.85-.85a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 21.27v2a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-6-1.81"></path></svg>
+              Liên hệ chủ: {{ result.phone }}
+            </button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notFound }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:16px; border:1.5px solid var(--pink); background:var(--pink); border-radius:14px; padding:14px 16px; font-size:14px; color:var(--accent-d); animation:ipfUp .3s ease;">
+            Không tìm thấy mã <b>{{ query }}</b>. Hãy kiểm tra lại mã trên thẻ, hoặc <b style="cursor:pointer; text-decoration:underline;" onClick="{{ openModal }}">đăng ký Pet ID mới</b>.
+          </div>
+        </sc-if>
+
+        <div style="display:flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; color:var(--muted);">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          Thông tin được bảo mật và chỉ hiển thị khi có mã Pet ID hợp lệ.
+        </div>
+      </div><div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; flex-direction: row; width: 500px; position: static; justify-content: space-evenly">
+        <button onClick="{{ openModal }}" style="display:inline-flex; align-items:center; gap:9px; background:var(--accent); color:#fff; border:none; font-family:'Be Vietnam Pro'; font-weight:600; font-size:16px; padding:15px 26px; border-radius:14px; cursor:pointer; box-shadow:0 12px 26px -12px var(--accent); transition:transform .15s;" style-hover="transform:translateY(-2px);">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.5 17.5 4.5 16.8A3.5 3.5 0 0 1 5.5 10Z"></path></svg>
+          Đăng ký Pet ID
+        </button><button onClick="{{ openModal }}" style="display:inline-flex; align-items:center; gap:9px; background:#fff; color:var(--teal-d); border:1.5px solid var(--teal); font-family:'Be Vietnam Pro'; font-weight:600; font-size:16px; padding:15px 24px; border-radius:14px; cursor:pointer; line-height:1.2; transition:background .15s;" style-hover="background:var(--mint);">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"></path></svg>
+          Tôi muốn cập nhật<br>thông tin Pet ID
+        </button>
+        
+      </div>
+
+      
+    </div>
+
+    <!-- Hero image -->
+    <div style="position:relative;">
+      <div style="position:absolute; inset:-6% -4% -4% 2%; background:var(--mint); border-radius:46% 54% 58% 42% / 54% 44% 56% 46%; z-index:0;"></div>
+      <image-slot id="ipf-hero" style="position:relative; z-index:1; width:100%; height:480px; display:block;" shape="rounded" radius="28" placeholder="Ảnh chó &amp; mèo đeo thẻ Pet ID"></image-slot>
+      <sc-if value="{{ decorations }}" hint-placeholder-val="{{ true }}">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="var(--accent)" style="position:absolute; top:18%; right:-2%; z-index:2; --r:-8deg; animation:ipfFloat 4s ease-in-out infinite;"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.6 2 6 5.5 6c2 0 3.2 1.2 4.5 2.5C11.3 7.2 12.5 6 14.5 6 18 6 19.2 9.6 21.5 12.5 19 16.65 12 21 12 21Z"></path></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="var(--accent)" style="position:absolute; top:40%; right:6%; z-index:2; --r:10deg; animation:ipfFloat 5s ease-in-out .6s infinite;"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.6 2 6 5.5 6c2 0 3.2 1.2 4.5 2.5C11.3 7.2 12.5 6 14.5 6 18 6 19.2 9.6 21.5 12.5 19 16.65 12 21 12 21Z"></path></svg>
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; top:8%; left:-3%; z-index:2; opacity:.55; --r:-14deg; animation:ipfFloat 6s ease-in-out infinite;"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.5 17.5 4.5 16.8A3.5 3.5 0 0 1 5.5 10Z"></path></svg>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section id="features" style="max-width:1200px; margin:0 auto; padding:46px 28px 10px;">
+    <h2 style="text-align:center; font-family:'Baloo 2'; font-weight:700; font-size:33px; color:var(--ink); margin:0 0 6px;">Trong chiếc thẻ Pet ID có gì? <span style="color:var(--accent);">♥</span></h2>
+    <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:16px; margin-top:30px;">
+      <sc-for list="{{ features }}" as="f" hint-placeholder-count="6">
+        <div style="background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px 16px; text-align:center; transition:transform .18s, box-shadow .18s, border-color .18s;" style-hover="transform:translateY(-6px); box-shadow:0 16px 30px -18px rgba(0,0,0,0.3); border-color:var(--pink);">
+          <div style="width:54px; height:54px; margin:0 auto 14px; border-radius:16px; background:var(--pink); display:flex; align-items:center; justify-content:center; color:var(--accent);">{{ f.icon }}</div>
+          <div style="font-family:'Baloo 2'; font-weight:600; font-size:15.5px; color:var(--ink); margin-bottom:6px; line-height:1.2;">{{ f.title }}</div>
+          <div style="font-size:12.5px; color:var(--muted); line-height:1.45;">{{ f.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== REWARDS ===== -->
+  <section id="rewards" style="max-width:1200px; margin:42px auto 0; padding:0 28px;">
+    <div style="background:var(--mint); border-radius:26px; padding:38px 40px; display:grid; grid-template-columns:0.85fr 1.4fr; gap:36px; align-items:center;">
+      <div>
+        <div style="font-size:12.5px; font-weight:700; letter-spacing:1.5px; color:var(--teal-d); text-transform:uppercase;">Tích điểm mỗi ngày</div>
+        <h3 style="font-family:'Baloo 2'; font-weight:700; font-size:30px; color:var(--ink); margin:10px 0 12px; line-height:1.12;">Đổi quà cực hay<br>cho bé cưng <span style="color:var(--accent);">♥</span></h3>
+        <p style="font-size:14.5px; color:var(--muted); margin:0 0 22px; max-width:300px;">Tích điểm khi quét thẻ, tham gia sự kiện, mua sắm tại đối tác và nhiều hoạt động khác.</p>
+        <button onClick="{{ goRewards }}" style="display:inline-flex; align-items:center; gap:9px; background:var(--teal-d); color:#fff; border:none; font-family:'Be Vietnam Pro'; font-weight:600; font-size:14.5px; padding:13px 22px; border-radius:999px; cursor:pointer;" style-hover="background:var(--teal);">
+          Xem chi tiết chương trình
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:6px;">
+        <sc-for list="{{ rewardSteps }}" as="s" hint-placeholder-count="4">
+          <div style="text-align:center; flex:1;">
+            <div style="width:78px; height:78px; margin:0 auto; border-radius:22px; background:#fff; display:flex; align-items:center; justify-content:center; color:var(--teal); box-shadow:0 10px 22px -14px rgba(0,0,0,0.4);">{{ s.icon }}</div>
+            <div style="font-family:'Baloo 2'; font-weight:600; font-size:14px; color:var(--ink); margin-top:12px;">{{ s.label }}</div>
+            <div style="font-weight:700; font-size:14px; color:var(--accent); margin-top:3px;">{{ s.points }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QR PROCESS ===== -->
+  <section style="max-width:1200px; margin:0 auto; padding:56px 28px 10px;">
+    <h2 style="text-align:center; font-family:'Baloo 2'; font-weight:700; font-size:33px; color:var(--teal-d); margin:0 0 34px;">Quét QR là có thể giúp bé trở về nhà <span style="color:var(--accent);">♥</span></h2>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px;">
+      <sc-for list="{{ qrSteps }}" as="q" hint-placeholder-count="4">
+        <div style="text-align:center;">
+          <div style="position:relative;">
+            <image-slot id="{{ q.slot }}" style="width:100%; height:210px; display:block;" shape="rounded" radius="18" placeholder="{{ q.ph }}"></image-slot>
+            <div style="position:absolute; top:-10px; left:-10px; width:34px; height:34px; border-radius:50%; background:var(--teal); color:#fff; font-family:'Baloo 2'; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:16px; box-shadow:0 6px 14px -6px var(--teal);">{{ q.n }}</div>
+          </div>
+          <div style="font-weight:600; font-size:14.5px; color:var(--ink); margin-top:14px;">{{ q.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== FINDING ===== -->
+  <section style="max-width:1200px; margin:50px auto 0; padding:0 28px;">
+    <div style="background:linear-gradient(120deg,var(--pink),#fff6f7); border-radius:26px; padding:40px 44px; display:grid; grid-template-columns:1.1fr 1fr; gap:30px; align-items:center; overflow:hidden; position:relative;">
+      <div style="position:relative; z-index:2;">
+        <div style="display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; padding:7px 15px; border-radius:999px; font-size:12.5px; font-weight:600;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.5 17.5 4.5 16.8A3.5 3.5 0 0 1 5.5 10Z"></path></svg>
+          BÉ ĐANG ĐƯỢC TÌM KIẾM
+        </div>
+        <h3 style="font-family:'Baloo 2'; font-weight:700; font-size:33px; color:var(--ink); margin:16px 0 12px; line-height:1.1;">Bất kỳ ai cũng có thể<br>giúp tìm thấy bé <span style="color:var(--accent);">♥</span></h3>
+        <p style="font-size:15px; color:var(--muted); margin:0 0 22px; max-width:380px;">Chỉ cần bật chế độ tìm kiếm, thông tin của bé sẽ được chia sẻ đến cộng đồng InterPetFest.</p>
+        <button onClick="{{ goFeatures }}" style="display:inline-flex; align-items:center; gap:9px; background:var(--accent); color:#fff; border:none; font-family:'Be Vietnam Pro'; font-weight:600; font-size:15px; padding:13px 24px; border-radius:999px; cursor:pointer; box-shadow:0 12px 26px -14px var(--accent);" style-hover="background:var(--accent-d);">
+          Xem cách hoạt động
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+      <div style="display:flex; gap:14px; align-items:center; justify-content:center;">
+        <image-slot id="ipf-finding-dog" style="width:48%; height:230px; display:block;" shape="rounded" radius="18" placeholder="Ảnh bé cưng"></image-slot>
+        <image-slot id="ipf-finding-phone" style="width:40%; height:250px; display:block;" shape="rounded" radius="20" placeholder="Màn hình app 'đang tìm kiếm'"></image-slot>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section style="max-width:1200px; margin:0 auto; padding:56px 28px 0;">
+    <h2 style="text-align:center; font-family:'Baloo 2'; font-weight:700; font-size:31px; color:var(--ink); margin:0 0 30px;">Hàng nghìn bé cưng đã được bảo vệ</h2>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px;">
+      <sc-for list="{{ stats }}" as="st" hint-placeholder-count="3">
+        <div style="display:flex; align-items:center; gap:18px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:22px 26px;">
+          <div style="width:60px; height:60px; flex:none; border-radius:50%; background:var(--pink); display:flex; align-items:center; justify-content:center; color:var(--accent);">{{ st.icon }}</div>
+          <div>
+            <div style="font-family:'Baloo 2'; font-weight:800; font-size:30px; color:var(--teal-d); line-height:1;">{{ st.value }}</div>
+            <div style="font-size:14px; color:var(--muted); margin-top:5px;">{{ st.label }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== PARTNERS ===== -->
+  <section id="partners" style="max-width:1200px; margin:34px auto 0; padding:0 28px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px 36px;">
+      <sc-for list="{{ partners }}" as="p" hint-placeholder-count="6">
+        <img src="{{ p.src }}" alt="{{ p.name }}" style="height:42px; width:auto; max-width:150px; object-fit:contain; opacity:.85; transition:opacity .2s, transform .2s;" style-hover="opacity:1; transform:scale(1.06);">
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER CTA ===== -->
+  <section style="margin:56px 0 0;">
+    <div style="background:var(--accent); position:relative; overflow:hidden; padding:50px 28px;">
+      <sc-if value="{{ decorations }}" hint-placeholder-val="{{ true }}">
+        <svg viewBox="0 0 24 24" width="120" height="120" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; top:-20px; right:8%; opacity:.16;"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.5 17.5 4.5 16.8A3.5 3.5 0 0 1 5.5 10Z"></path></svg>
+        <svg viewBox="0 0 24 24" width="70" height="70" fill="#fff" style="position:absolute; bottom:10px; right:24%; opacity:.14;"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.6 2 6 5.5 6c2 0 3.2 1.2 4.5 2.5C11.3 7.2 12.5 6 14.5 6 18 6 19.2 9.6 21.5 12.5 19 16.65 12 21 12 21Z"></path></svg>
+      </sc-if>
+      <div style="max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:36px; position:relative; z-index:2;">
+        <image-slot id="ipf-footer" style="width:230px; height:170px; flex:none; display:block;" shape="rounded" radius="20" placeholder="Ảnh chủ ôm bé"></image-slot>
+        <div style="flex:1; text-align:center; color:#fff;">
+          <h2 style="font-family:'Baloo 2'; font-weight:800; font-size:40px; margin:0;">Vì bé là gia đình.</h2>
+          <p style="font-size:16px; opacity:.92; margin:10px 0 20px;">Hãy tạo Pet ID cho thú cưng của bạn ngay hôm nay!</p>
+          <button onClick="{{ openModal }}" style="display:inline-flex; align-items:center; gap:9px; background:#fff; color:var(--accent); border:none; font-family:'Be Vietnam Pro'; font-weight:700; font-size:16px; padding:15px 30px; border-radius:999px; cursor:pointer; box-shadow:0 14px 30px -14px rgba(0,0,0,0.4); transition:transform .15s;" style-hover="transform:translateY(-2px);">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.5 17.5 4.5 16.8A3.5 3.5 0 0 1 5.5 10Z"></path></svg>
+            Đăng ký Pet ID ngay
+          </button>
+        </div>
+      </div>
+    </div>
+    <div style="background:#fff; border-top:1px solid var(--line); padding:22px 28px; text-align:center; font-size:13px; color:var(--muted);">
+      © 2026 interPetFest · Một chiếc thẻ nhỏ, bảo vệ cả một tình yêu lớn.
+    </div>
+  </section>
+
+  <!-- ===== REGISTER MODAL ===== -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModal }}" style="position:fixed; inset:0; z-index:100; background:rgba(30,28,28,0.5); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; padding:24px; animation:ipfUp .2s ease;">
+      <div onClick="{{ stop }}" style="background:#fff; width:100%; max-width:520px; max-height:90vh; overflow:auto; border-radius:24px; padding:30px 32px; box-shadow:0 30px 70px -20px rgba(0,0,0,0.5); position:relative;">
+        <button onClick="{{ closeModal }}" style="position:absolute; top:18px; right:18px; width:34px; height:34px; border-radius:50%; border:none; background:#f3f3f2; color:var(--muted); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center;" style-hover="background:var(--pink); color:var(--accent);">✕</button>
+
+        <sc-if value="{{ noSuccess }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+              <div style="width:42px; height:42px; border-radius:12px; background:var(--pink); display:flex; align-items:center; justify-content:center; color:var(--accent);">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.5 17.5 4.5 16.8A3.5 3.5 0 0 1 5.5 10Z"></path></svg>
+              </div>
+              <h3 style="font-family:'Baloo 2'; font-weight:700; font-size:23px; margin:0; color:var(--ink);">Đăng ký Pet ID</h3>
+            </div>
+            <p style="font-size:14px; color:var(--muted); margin:0 0 20px;">Điền thông tin để tạo mã Pet ID cho bé cưng của bạn.</p>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              <label style="display:block; grid-column:1/-1;">
+                <span style="display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px;">Tên bé cưng *</span>
+                <input name="name" value="{{ form.name }}" onInput="{{ onForm }}" placeholder="VD: Mochi" style="width:100%; box-sizing:border-box; border:1.5px solid var(--line); border-radius:11px; padding:12px 13px; font-family:'Be Vietnam Pro'; font-size:14.5px; outline:none;" style-focus="border-color:var(--teal);">
+              </label>
+              <label style="display:block;">
+                <span style="display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px;">Loài</span>
+                <select name="species" value="{{ form.species }}" onChange="{{ onForm }}" style="width:100%; box-sizing:border-box; border:1.5px solid var(--line); border-radius:11px; padding:12px 13px; font-family:'Be Vietnam Pro'; font-size:14.5px; outline:none; background:#fff;" style-focus="border-color:var(--teal);">
+                  <option>Chó</option><option>Mèo</option><option>Thú khác</option>
+                </select>
+              </label>
+              <label style="display:block;">
+                <span style="display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px;">Giống</span>
+                <input name="breed" value="{{ form.breed }}" onInput="{{ onForm }}" placeholder="VD: Pomeranian" style="width:100%; box-sizing:border-box; border:1.5px solid var(--line); border-radius:11px; padding:12px 13px; font-family:'Be Vietnam Pro'; font-size:14.5px; outline:none;" style-focus="border-color:var(--teal);">
+              </label>
+              <label style="display:block;">
+                <span style="display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px;">Màu lông</span>
+                <input name="color" value="{{ form.color }}" onInput="{{ onForm }}" placeholder="VD: Vàng nâu" style="width:100%; box-sizing:border-box; border:1.5px solid var(--line); border-radius:11px; padding:12px 13px; font-family:'Be Vietnam Pro'; font-size:14.5px; outline:none;" style-focus="border-color:var(--teal);">
+              </label>
+              <label style="display:block;">
+                <span style="display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px;">Khu vực</span>
+                <input name="area" value="{{ form.area }}" onInput="{{ onForm }}" placeholder="VD: Quận 7, TP.HCM" style="width:100%; box-sizing:border-box; border:1.5px solid var(--line); border-radius:11px; padding:12px 13px; font-family:'Be Vietnam Pro'; font-size:14.5px; outline:none;" style-focus="border-color:var(--teal);">
+              </label>
+              <label style="display:block;">
+                <span style="display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px;">Tên chủ *</span>
+                <input name="owner" value="{{ form.owner }}" onInput="{{ onForm }}" placeholder="VD: Nguyễn An" style="width:100%; box-sizing:border-box; border:1.5px solid var(--line); border-radius:11px; padding:12px 13px; font-family:'Be Vietnam Pro'; font-size:14.5px; outline:none;" style-focus="border-color:var(--teal);">
+              </label>
+              <label style="display:block;">
+                <span style="display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px;">Số điện thoại *</span>
+                <input name="phone" value="{{ form.phone }}" onInput="{{ onForm }}" placeholder="VD: 0909 123 456" style="width:100%; box-sizing:border-box; border:1.5px solid var(--line); border-radius:11px; padding:12px 13px; font-family:'Be Vietnam Pro'; font-size:14.5px; outline:none;" style-focus="border-color:var(--teal);">
+              </label>
+            </div>
+
+            <button onClick="{{ submitForm }}" style="margin-top:20px; width:100%; background:var(--accent); color:#fff; border:none; font-family:'Be Vietnam Pro'; font-weight:700; font-size:16px; padding:15px; border-radius:13px; cursor:pointer; box-shadow:0 12px 26px -14px var(--accent);" style-hover="background:var(--accent-d);">Tạo mã Pet ID</button>
+            <div style="display:flex; align-items:center; gap:7px; margin-top:12px; font-size:12.5px; color:var(--muted); justify-content:center;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+              Thông tin được bảo mật theo chuẩn InterPetFest.
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ successId }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center; padding:8px 0;">
+            <div style="width:66px; height:66px; margin:0 auto 16px; border-radius:50%; background:var(--mint); display:flex; align-items:center; justify-content:center; color:var(--teal); animation:ipfBeat 1.2s ease infinite;">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+            </div>
+            <h3 style="font-family:'Baloo 2'; font-weight:700; font-size:25px; margin:0 0 6px; color:var(--ink);">Đăng ký thành công! 🎉</h3>
+            <p style="font-size:14.5px; color:var(--muted); margin:0 0 18px;">Mã Pet ID của bé đã được tạo. Hãy ghi mã này lên thẻ đeo của bé.</p>
+            <div style="background:var(--cream); border:2px dashed var(--accent); border-radius:16px; padding:20px;">
+              <div style="font-size:12px; font-weight:600; letter-spacing:1.5px; color:var(--muted); text-transform:uppercase;">Mã Pet ID</div>
+              <div style="font-family:'Baloo 2'; font-weight:800; font-size:34px; color:var(--accent); letter-spacing:1px; margin-top:4px;">{{ successId }}</div>
+            </div>
+            <p style="font-size:13px; color:var(--muted); margin:16px 0 18px;">Bạn có thể tra cứu mã này bất cứ lúc nào ở ô tìm kiếm trên trang chủ.</p>
+            <button onClick="{{ closeSuccess }}" style="background:var(--teal-d); color:#fff; border:none; font-family:'Be Vietnam Pro'; font-weight:600; font-size:15px; padding:13px 30px; border-radius:999px; cursor:pointer;" style-hover="background:var(--teal);">Hoàn tất</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:2400},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Cổ điển&quot;,&quot;Ấm áp&quot;,&quot;Tươi sáng&quot;],&quot;default&quot;:&quot;Cổ điển&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;decorations&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = {
+    query: '',
+    searched: false,
+    searchResult: null,
+    modalOpen: false,
+    successId: null,
+    registered: [],
+    form: { name:'', species:'Chó', breed:'', color:'', owner:'', phone:'', area:'' },
+  };
+
+  componentDidMount() {
+    this.loadData();
+    this.applyTheme();
+  }
+  componentDidUpdate(prevProps) {
+    if (prevProps.theme !== this.props.theme) this.applyTheme();
+  }
+
+  loadData() {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem('interpetfest_petids') || '[]'); } catch (e) {}
+    if (!Array.isArray(list) || list.length === 0) {
+      list = [{ id:'PETID-000123', name:'Mochi', species:'Chó', breed:'Pomeranian', color:'Vàng nâu', owner:'Nguyễn An', phone:'0909 123 456', area:'Quận 7, TP.HCM' }];
+      try { localStorage.setItem('interpetfest_petids', JSON.stringify(list)); } catch (e) {}
+    }
+    this.setState({ registered: list });
+  }
+
+  applyTheme() {
+    if (!this.rootEl) return;
+    const themes = {
+      'Cổ điển':   { accent:'#ef3e42', accentD:'#d62f33', teal:'#12937f', tealD:'#0c7a68', pink:'#ffeef0', mint:'#e6f4ef', cream:'#fff9f4' },
+      'Ấm áp':     { accent:'#f15a40', accentD:'#d8482f', teal:'#149083', tealD:'#0d7567', pink:'#fff0ea', mint:'#e8f3ee', cream:'#fff7f0' },
+      'Tươi sáng': { accent:'#f0414b', accentD:'#d62f3a', teal:'#0fa890', tealD:'#0a8a76', pink:'#fde9f0', mint:'#e0f5ef', cream:'#ffffff' },
+    };
+    const t = themes[this.props.theme] || themes['Cổ điển'];
+    const s = (k,v) => this.rootEl.style.setProperty(k, v);
+    s('--accent',t.accent); s('--accent-d',t.accentD); s('--teal',t.teal); s('--teal-d',t.tealD);
+    s('--pink',t.pink); s('--mint',t.mint); s('--cream',t.cream);
+  }
+
+  doSearch() {
+    const q = (this.state.query || '').trim().toUpperCase();
+    if (!q) { this.setState({ searched:false, searchResult:null }); return; }
+    const hit = this.state.registered.find(p => (p.id||'').toUpperCase() === q);
+    this.setState({ searched:true, searchResult: hit || null });
+  }
+
+  genId() {
+    let id;
+    do { id = 'PETID-' + String(Math.floor(Math.random()*900000) + 100000); }
+    while (this.state.registered.some(p => p.id === id));
+    return id;
+  }
+
+  submitForm() {
+    const f = this.state.form;
+    if (!(f.name && f.owner && f.phone)) {
+      alert('Vui lòng điền Tên bé, Tên chủ và Số điện thoại.');
+      return;
+    }
+    const id = this.genId();
+    const pet = { ...f, id };
+    const list = [...this.state.registered, pet];
+    try { localStorage.setItem('interpetfest_petids', JSON.stringify(list)); } catch (e) {}
+    this.setState({ registered:list, successId:id, form:{ name:'', species:'Chó', breed:'', color:'', owner:'', phone:'', area:'' } });
+  }
+
+  scrollEl(id) {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior:'smooth' });
+  }
+
+  icon(paths, fill) {
+    return React.createElement('span', {
+      style: { display:'flex', alignItems:'center', justifyContent:'center' },
+      dangerouslySetInnerHTML: { __html: '<svg viewBox="0 0 24 24" width="26" height="26" fill="'+(fill||'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>' },
+    });
+  }
+
+  renderVals() {
+    const idIcon = this.icon('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M6.5 16a2.5 2.5 0 0 1 5 0"/><line x1="14" y1="9" x2="18" y2="9"/><line x1="14" y1="13" x2="18" y2="13"/>');
+    const qrIcon = this.icon('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h.01M21 21v.01M17 21v-3"/>');
+    const phoneIcon = this.icon('<path d="M13.83 19.07A14 14 0 0 1 4.93 10.17 2 2 0 0 1 6.78 8h2a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11l-.85.85a16 16 0 0 0 6 6l.85-.85a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 21.27v2"/>');
+    const bellIcon = this.icon('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>');
+    const shieldIcon = this.icon('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>');
+    const giftIcon = this.icon('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>');
+    const tentIcon = this.icon('<path d="M3.5 21 14 3M20.5 21 10 3M15.5 21 12 15l-3.5 6M2 21h20"/>');
+    const bagIcon = this.icon('<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>');
+    const pawIcon = this.icon('<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.5 17.5 4.5 16.8A3.5 3.5 0 0 1 5.5 10Z"/>');
+    const heartIcon = React.createElement('span', { style:{display:'flex',alignItems:'center',justifyContent:'center'}, dangerouslySetInnerHTML:{ __html:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" stroke="none"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.6 2 6 5.5 6c2 0 3.2 1.2 4.5 2.5C11.3 7.2 12.5 6 14.5 6 18 6 19.2 9.6 21.5 12.5 19 16.65 12 21 12 21Z"/></svg>' } });
+
+    const r = this.state.searchResult;
+    return {
+      rootRef: el => { this.rootEl = el; if (el) this.applyTheme(); },
+      noop: () => {},
+      stop: e => e.stopPropagation(),
+
+      query: this.state.query,
+      onQuery: e => this.setState({ query: e.target.value }),
+      onQueryKey: e => { if (e.key === 'Enter') this.doSearch(); },
+      doSearch: () => this.doSearch(),
+      showResult: !!(r && r.id),
+      notFound: this.state.searched && !(r && r.id),
+      result: r || {},
+      callOwner: () => alert('Đang kết nối với chủ của bé: ' + (r ? r.phone : '')),
+
+      decorations: this.props.decorations !== false,
+
+      goFeatures: () => this.scrollEl('features'),
+      goRewards: () => this.scrollEl('rewards'),
+      goPartners: () => this.scrollEl('partners'),
+
+      openModal: () => this.setState({ modalOpen:true, successId:null }),
+      closeModal: () => this.setState({ modalOpen:false }),
+      closeSuccess: () => this.setState({ modalOpen:false, successId:null }),
+      modalOpen: this.state.modalOpen,
+      successId: this.state.successId,
+      noSuccess: !this.state.successId,
+      form: this.state.form,
+      onForm: e => { const { name, value } = e.target; this.setState(s => ({ form: { ...s.form, [name]: value } })); },
+      submitForm: () => this.submitForm(),
+
+      features: [
+        { icon:idIcon, title:'Nhận diện dễ dàng', desc:'Mỗi bé cưng đều có một mã ID riêng biệt.' },
+        { icon:qrIcon, title:'Quét QR là có thông tin', desc:'Ai quét QR cũng thấy thông tin cần thiết để liên hệ bạn.' },
+        { icon:phoneIcon, title:'Liên hệ chủ nhanh chóng', desc:'Kết nối trực tiếp với chủ để đưa bé về nhà.' },
+        { icon:bellIcon, title:'Báo đã tìm thấy', desc:'Giúp cập nhật tình trạng, kết nối cộng đồng yêu thú cưng.' },
+        { icon:shieldIcon, title:'Thông tin luôn bảo mật', desc:'Chỉ hiển thị thông tin cần thiết, bảo vệ quyền riêng tư của bạn.' },
+        { icon:giftIcon, title:'Tích điểm – Nhận ưu đãi', desc:'Quét thẻ, tham gia sự kiện, mua sắm để tích điểm đổi quà.' },
+      ],
+      rewardSteps: [
+        { icon:qrIcon, label:'Quét QR', points:'+10 điểm' },
+        { icon:tentIcon, label:'Tham gia sự kiện', points:'+20 điểm' },
+        { icon:bagIcon, label:'Mua sắm tại đối tác', points:'+50 điểm' },
+        { icon:giftIcon, label:'Đổi quà', points:'Ưu đãi & quà tặng' },
+      ],
+      qrSteps: [
+        { n:'1', slot:'ipf-qr-1', ph:'Quét QR trên thẻ', label:'Quét QR trên thẻ Pet ID' },
+        { n:'2', slot:'ipf-qr-2', ph:'Màn hình thông tin bé', label:'Xem thông tin của bé' },
+        { n:'3', slot:'ipf-qr-3', ph:'Màn hình liên hệ', label:'Liên hệ với chủ' },
+        { n:'4', slot:'ipf-qr-4', ph:'Bé về với chủ', label:'Bé được trở về nhà' },
+      ],
+      stats: [
+        { icon:pawIcon, value:'10.000+', label:'bé cưng đã có Pet ID' },
+        { icon:qrIcon, value:'50.000+', label:'lượt quét QR' },
+        { icon:heartIcon, value:'200+', label:'đối tác đồng hành' },
+      ],
+      partners: [
+        { src:'./partners/royal-canin.png', name:'Royal Canin', h:44 },
+        { src:'./partners/monge.png', name:'Monge', h:52 },
+        { src:'./partners/reflex.png', name:'Reflex', h:40 },
+        { src:'./partners/me-o.png', name:'Me-O', h:38 },
+        { src:'./partners/cateye.png', name:'Cat Eye', h:34 },
+        { src:'./partners/nekko.png', name:'Nekko', h:46 },
+      ],
+    };
+  }
+}
+</script>
+<script>
+(async () => {
+  if (!document.title || !document.title.trim()) document.title = "InterPetFest";
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  @page { margin: 0.5cm; }\n  figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    print-color-adjust: exact; -webkit-print-color-adjust: exact;\n    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        !settleRoot.querySelector('.sc-placeholder');
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  // Reveal content gated on scroll or visibility before printing. Lazy <img>,
+  // IntersectionObserver fade-ins, and collapsed <details> don't render while
+  // off-screen, so a long page would print with them blank or closed. Open
+  // every <details>, force native-lazy images eager, and scroll the document
+  // through its full height to trip lazy-load + IO; then wait (bounded) for the
+  // newly-triggered images. Inert for deck-stage (slides aren't scroll-gated).
+  try {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const img of document.querySelectorAll('img[loading="lazy"]'))
+      img.loading = 'eager';
+    const scroller = document.scrollingElement || document.documentElement;
+    const full = Math.max(scroller.scrollHeight, document.body.scrollHeight);
+    const step = window.innerHeight || 800;
+    for (let y = 0; y <= full; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    window.scrollTo(0, 0);
+    await Promise.race([
+      Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? null
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]);
+  } catch (e) {}
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  // Re-append deck-stage's @page last so no author @page can add a margin and
+  // spill each full-bleed slide onto two sheets. Backstop for old copies.
+  if (ds) {
+    let pg = document.getElementById('deck-stage-print-page');
+    if (!pg) {
+      pg = document.createElement('style');
+      pg.textContent = '@page{size:' + (+ds.getAttribute('width') || 1920) +
+        'px ' + (+ds.getAttribute('height') || 1080) + 'px;margin:0}';
+    }
+    document.body.appendChild(pg);
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  // Relax break-inside on oversized elements. An element taller than a
+  // printable page can't honor break-inside: avoid — browsers either overflow
+  // it or push it whole to the next page, leaving a blank gap, then break it
+  // anyway at an arbitrary point. After the final layout (content revealed,
+  // animations jumped), find elements taller than a page that still compute
+  // break-inside: avoid and reset them to auto, so the browser breaks them at
+  // their children's boundaries instead (children keep their own avoid). PAGE_PX
+  // is a conservative portrait estimate at 96 CSS px/in — Letter/A4 usable
+  // height minus our 0.5in margins — so only clearly-oversized elements are
+  // touched and under-page elements still stay whole. Skipped for decks, whose
+  // slides are sized to the page.
+  try {
+    if (!document.querySelector('deck-stage')) {
+      const PAGE_PX = 1024;
+      // Our print defaults add a body padding inset only when we also zero the
+      // @page margin; computed style can't tell us (it reports screen media),
+      // so read the injected rule directly.
+      const defaults = document.querySelector('style[data-omelette-print-defaults]');
+      const pageInset = /body\s*\{[^}]*padding/.test(defaults ? defaults.textContent || '' : '');
+      const SEL = 'section,article,figure,table,pre,blockquote,[class~="card" i],[class~="page" i],[class~="sheet" i]';
+      for (const el of document.body.querySelectorAll(SEL)) {
+        if (el instanceof HTMLElement && el.offsetHeight > PAGE_PX) {
+          el.setAttribute('data-om-oversized', '');
+          // Fake-paged docs simulate sheets with over-tall break-after:page
+          // boxes; honoring the break spills half-blank pages and ends a
+          // colored box mid-sheet. Flow them, and (only when we own the page
+          // inset) drop the redundant padding/background via the rule below.
+          const cs = getComputedStyle(el);
+          if (cs.breakAfter === 'page' || cs.pageBreakAfter === 'always') {
+            el.setAttribute('data-om-fakepage', '');
+          }
+        }
+      }
+      const ost = document.createElement('style');
+      ost.textContent = '@media print{' +
+        '[data-om-oversized]{break-inside:auto !important;page-break-inside:auto !important}' +
+        '[data-om-fakepage]{break-after:auto !important;page-break-after:auto !important}' +
+        (pageInset ? '[data-om-fakepage]{padding:0 !important;background:none !important}' : '') +
+        '}';
+      document.head.appendChild(ost);
+    }
+  } catch (e) {}
+  // macOS Preview renders Skia-PDF Luminosity soft-masks as opaque grey boxes;
+  // swap the CSS that triggers them for Preview-safe forms.
+  try {
+    for (const el of document.body.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+
+      if (cs.boxShadow !== 'none' && cs.filter === 'none') {
+        const outs = [], kept = [];
+        for (const s of cs.boxShadow.split(/,(?![^(]*[)])/)) {
+          const t = s.trim();
+          const m = t.match(/^(rgba?[(][^)]+[)]) (-?[0-9.]+px) (-?[0-9.]+px) ([0-9.]+px) -?[0-9.]+px$/);
+          if (m && parseFloat(m[4]) > 0) outs.push('drop-shadow(' + m[2] + ' ' + m[3] + ' ' + m[4] + ' ' + m[1] + ')');
+          else kept.push(t);
+        }
+        if (outs.length) {
+          el.style.setProperty('filter', outs.join(' '), 'important');
+          el.style.setProperty('box-shadow', kept.join(', ') || 'none', 'important');
+        }
+      }
+
+      const mask = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage;
+      if (mask && mask !== 'none' && cs.filter === 'none') el.style.setProperty('filter', 'opacity(1)', 'important');
+    }
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>
